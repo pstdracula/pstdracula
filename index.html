@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mức Độ Tình Yêu Của Anh ❤️</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%); /* Nền gradient lãng mạn */
+            color: #333;
+            overflow: hidden; /* Ngăn chặn cuộn nếu có hiệu ứng */
+        }
+
+        .container {
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            position: relative;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: #e91e63;
+            margin-bottom: 25px;
+            font-size: 2.2em;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        #heart-container {
+            width: 150px;
+            height: 150px;
+            position: relative;
+            margin: 40px auto;
+            cursor: pointer;
+            transition: transform 0.2s ease-in-out;
+            transform-origin: center;
+        }
+
+        #heart-container.beating {
+            animation: beat .5s infinite alternate; /* Hiệu ứng đập */
+        }
+
+        @keyframes beat {
+            to { transform: scale(1.1); }
+        }
+
+        #heart {
+            background-color: #ff0077; /* Màu trái tim */
+            position: absolute;
+            height: 90px;
+            width: 90px;
+            transform: rotate(-45deg);
+            border-radius: 0 50% 50% 50%;
+            box-shadow: 0 0 20px rgba(255, 0, 119, 0.7); /* Hiệu ứng sáng */
+        }
+
+        #heart:before,
+        #heart:after {
+            content: "";
+            background-color: #ff0077;
+            border-radius: 50%;
+            position: absolute;
+            width: 90px;
+            height: 90px;
+        }
+
+        #heart:before {
+            top: -45px;
+            left: 0;
+        }
+
+        #heart:after {
+            left: 45px;
+            top: 0;
+        }
+
+        #love-message {
+            margin-top: 30px;
+            font-size: 1.8em;
+            color: #d81b60; /* Màu thông điệp */
+            font-weight: bold;
+            min-height: 1.8em; /* Giữ chỗ để tránh nhảy layout */
+        }
+
+        #love-percentage {
+            font-size: 2.5em;
+            color: #ff0077;
+            font-weight: bolder;
+text-shadow: 2px 2px 4px rgba(255,0,119,0.3);
+            display: block;
+            margin-top: 10px;
+        }
+
+        /* Hiệu ứng khi đạt 100% */
+        .perfect-love #heart {
+            background-color: #FFD700; /* Vàng kim */
+            box-shadow: 0 0 30px #FFD700, 0 0 50px #FFD700;
+            animation: pulse-glow 1s infinite alternate;
+        }
+        .perfect-love #heart:before,
+        .perfect-love #heart:after {
+             background-color: #FFD700;
+        }
+        .perfect-love #love-message, .perfect-love #love-percentage {
+            color: #DAA520; /* Vàng đậm */
+            text-shadow: 1px 1px 5px rgba(218, 165, 32, 0.7);
+        }
+        .perfect-love #heart-container {
+            animation: rotate-heart 2s linear infinite; /* Xoay nhẹ */
+        }
+
+        @keyframes pulse-glow {
+            from { box-shadow: 0 0 30px #FFD700, 0 0 50px #FFD700; }
+            to { box-shadow: 0 0 40px #FFD700, 0 0 70px #FFD700; }
+        }
+
+        @keyframes rotate-heart {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .heart-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .heart-particle {
+            position: absolute;
+            background-color: #ff0077;
+            border-radius: 50%;
+            opacity: 0;
+            animation: particle-fall 3s ease-out forwards;
+            filter: blur(1px);
+        }
+        @keyframes particle-fall {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(200px) scale(0); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mức Độ Tình Yêu Anh Dành Cho Em</h1>
+        <div id="heart-container">
+            <div id="heart"></div>
+        </div>
+        <div id="love-message">Nhấp vào trái tim để xem tình yêu của anh nhé\!</div>
+        <span id="love-percentage"></span>
+    </div>
+
+    <div class="heart-particles"></div>
+
+    <script>
+        const heartContainer = document.getElementById('heart-container');
+        const loveMessage = document.getElementById('love-message');
+        const lovePercentage = document.getElementById('love-percentage');
+        const body = document.querySelector('body');
+        const heartParticlesContainer = document.querySelector('.heart-particles');
+        let currentLove = 0;
+
+        heartContainer.addEventListener('click', () => {
+            // Loại bỏ hiệu ứng đập cũ nếu có
+            heartContainer.classList.remove('beating');
+            void heartContainer.offsetWidth; // Force reflow để reset animation
+            heartContainer.classList.add('beating');
+
+            // Tạo một mức độ tình yêu ngẫu nhiên (hoặc tăng dần)
+// Lần này chúng ta sẽ làm nó tăng dần đến 100%
+            if (currentLove < 100) {
+                currentLove += Math.floor(Math.random() * 10) + 1; // Tăng từ 1 đến 10%
+                if (currentLove > 100) currentLove = 100;
+            } else {
+                currentLove = 1; // Reset nếu đã đạt 100% để chơi lại
+                body.classList.remove('perfect-love');
+                heartContainer.classList.remove('beating'); // Reset animation
+            }
+
+            loveMessage.textContent = `Anh Yêu Em Nhất`;
+            lovePercentage.textContent = `${currentLove}%`;
+
+            // Hiệu ứng hạt trái tim
+            if (currentLove < 100) {
+                for (let i = 0; i < 5; i++) {
+                    createHeartParticle(event.clientX, event.clientY);
+                }
+            }
+
+
+            // Hiệu ứng đặc biệt khi đạt 100%
+            if (currentLove === 100) {
+                body.classList.add('perfect-love');
+                loveMessage.textContent = `Tình Yêu Của Anh Là Hoàn Hảo!`;
+                // Tạo nhiều hạt hơn khi đạt 100%
+                for (let i = 0; i < 20; i++) {
+                    createHeartParticle(event.clientX, event.clientY, true);
+                }
+            }
+        });
+
+        function createHeartParticle(x, y, isPerfect = false) {
+            const particle = document.createElement('div');
+            particle.classList.add('heart-particle');
+            if (isPerfect) {
+                particle.style.backgroundColor = '#FFD700'; // Vàng kim cho 100%
+                particle.style.width = particle.style.height = `${Math.random() * 10 + 5}px`;
+                particle.style.animation = `particle-fall 4s ease-out forwards`;
+            } else {
+                particle.style.width = particle.style.height = `${Math.random() * 8 + 3}px`; // Kích thước ngẫu nhiên
+                particle.style.animation = `particle-fall ${Math.random() * 2 + 2}s ease-out forwards`; // Thời gian rơi ngẫu nhiên
+            }
+
+            // Vị trí xuất phát ngẫu nhiên gần vị trí click
+            particle.style.left = `${x + (Math.random() - 0.5) * 50}px`;
+            particle.style.top = `${y + (Math.random() - 0.5) * 50}px`;
+
+            heartParticlesContainer.appendChild(particle);
+
+            // Xóa hạt sau khi animation kết thúc
+            particle.addEventListener('animationend', () => {
+                particle.remove();
+            });
+        }
+    </script>
+</body>
+</html>
